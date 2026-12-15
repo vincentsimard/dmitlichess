@@ -97,8 +97,8 @@ class Dmitlichess {
 
     this.sounds[this.options.commentator] = sounds;
     this.audioQueue = new AudioQueue(this.options, this.movesElement, this.sounds);
-    this.emitters.moves.init();
     this.emitters.gameStates.init();
+    this.emitters.moves.init();
 
     // Play random sound bits
     const randomTimeout = (Math.floor(Math.random() * this.options.longTimeout) + 1) * 1000;
