@@ -17,9 +17,15 @@ class AudioQueue {
       } catch (error) {
         // Chrome does not allow autoplay of sounds when a page is loaded
         // and the user has not interacted with it yet.
-        // Ignore these errors.
-        if (error instanceof DOMException && error.name === 'NotAllowedError') return;
-        console.error('play() error', error, first, this.queue);
+        // Ignore these errors, but drop the sound: it will never fire 'ended',
+        // so leaving it would block every sound queued behind it.
+        if (!(error instanceof DOMException && error.name === 'NotAllowedError')) {
+          console.error('play() error', error, first, this.queue);
+        }
+        if (this.queue[0] === first) {
+          this.queue.shift();
+          this.next();
+        }
       }
     }
   };

@@ -17,7 +17,7 @@ class GameStateEmitter {
       'stalemate',
       'checkmate',
       'draw',
-      'time out',
+      'out of time',
       'white resigned',
       'black resigned'
     ];
@@ -60,9 +60,9 @@ class GameStateEmitter {
     this.observers = [];
     this.observers.push(this.createObserver());
 
-    // @TODO: Does not work when the .moves element hasn't been created yet
-    //        and start message is displayed. e.g.: "You play the white pieces, It's your turn!"
-    const isGameStart = () => this.movesElement && this.movesElement.children.length === 0;
+    // When you play, the move list is only created once the first move is in it
+    // (one move number + one move), so that still counts as the start of the game.
+    const isGameStart = () => this.movesElement && this.movesElement.children.length <= 2;
 
     if (isGameStart()) {
       this.dispatchTarget.dispatchEvent(new CustomEvent('start'));

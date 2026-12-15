@@ -17,6 +17,7 @@ class MoveEmitter {
       if (!MutationUtils.hasAddedNodes(mutation)) { return; }
 
       let added = mutation.addedNodes[0];
+      if (added.classList?.contains('result-wrap')) { return; } // game result, see GameStateEmitter
       const notation = added.textContent;
 
       if (added.nodeName === 'TURN') {
@@ -59,5 +60,10 @@ class MoveEmitter {
   init = () => {
     this.observers = [];
     this.observers.push(this.createObserver());
+
+    // A move list created with the first move already in it (see GameStateEmitter)
+    // never reports that move as a mutation, so announce it here.
+    const moves = this.movesElement.children;
+    if (moves.length === 2) { this.handleMutations([{ addedNodes: [moves[1]] }]); }
   };
 }
