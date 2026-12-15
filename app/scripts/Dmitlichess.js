@@ -125,15 +125,23 @@ class Dmitlichess {
 
 
 
+// Lichess renames the move list's tags every few months (l4x, aPp, DV2X...),
+// which silently breaks any selector that names them. Find the list by shape
+// instead: its wrapper is the one non-standard element directly under the
+// round app, and the list is the non-standard element in it without buttons.
+const findMovesElement = () => {
+  const isCustom = el => el instanceof HTMLUnknownElement;
+  const wrapper = [...document.querySelectorAll('.round__app > *')].find(isCustom);
+
+  return wrapper && [...wrapper.querySelectorAll('*')].find(el => isCustom(el) && !el.querySelector('button'));
+};
+
 // Wait for the move list element to be created
 // Then initialize the extension
 // The move notation should be one of the first element created a lichess page is loaded...
 // @TODO figure a more reliable/efficient way to disable the extension on pages without moves notation
 const observer = new MutationObserver((mutations, observerInstance) => {
-  // Workaround to get $moves-tag set in
-  // https://github.com/ornicar/lila/blob/master/ui/round/css/_constants.scss#L10
-  // The actual element name is changed often.
-  const movesElement = document.querySelector('aPp, l4x');
+  const movesElement = findMovesElement();
 
   if (!movesElement) { return; }
 
