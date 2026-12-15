@@ -33,7 +33,7 @@ class AudioUtils {
     if (key.includes('black resigned')) { return this.getRandom(sounds, 'resign', commentator); }
     */
     if (key.includes('resigned')) { return this.getRandom(sounds, 'resign', commentator); }
-    if (key.includes('time out')) { return this.getRandom(sounds, 'flag', commentator); }
+    if (key.includes('out of time')) { return this.getRandom(sounds, 'flag', commentator); }
   }
 
   static play(sounds, key, commentator = UserPrefs.defaults.commentator, volume = UserPrefs.defaults.volume, isRandom = true) {

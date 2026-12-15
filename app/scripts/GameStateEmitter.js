@@ -17,7 +17,7 @@ class GameStateEmitter {
       'stalemate',
       'checkmate',
       'draw',
-      'time out',
+      'out of time',
       'white resigned',
       'black resigned'
     ];
