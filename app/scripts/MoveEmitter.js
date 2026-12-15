@@ -17,6 +17,7 @@ class MoveEmitter {
       if (!MutationUtils.hasAddedNodes(mutation)) { return; }
 
       let added = mutation.addedNodes[0];
+      if (added.classList?.contains('result-wrap')) { return; } // game result, see GameStateEmitter
       const notation = added.textContent;
 
       if (added.nodeName === 'TURN') {
